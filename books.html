@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Books & Resources | Prof. [NAME] - Buy Books</title>
+<meta name="description" content="Buy books by Prof. [NAME]. Pay with M-Pesa and download instantly.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--navy:#0F2A4A;--gold:#C9A227;--gold2:#E8C84A;--cream:#F8F6F0;--grey:#5A6573;--line:#E8E0C8;--green:#25D366}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:#1A1A1A;line-height:1.7}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.topbar{background:var(--navy);color:#fff;font-size:13px;padding:8px 5%}
+.topbar-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.topbar i{color:var(--gold);margin-right:6px}
+header{background:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 18px rgba(0,0,0,.08)}
+.nav{max-width:1200px;margin:auto;padding:14px 5%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:48px;height:48px;background:var(--navy);color:var(--gold);display:grid;place-items:center;border-radius:50%;font-size:22px;border:2px solid var(--gold)}
+.logo b{font-family:'Playfair Display',serif;font-size:22px;line-height:1;color:var(--navy);display:block}
+.logo small{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase}
+nav{display:flex;gap:26px;align-items:center}
+nav a{font-size:14px;font-weight:600;color:#333}
+nav a.active,nav a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:12px 22px;border-radius:30px;font-weight:700;font-size:14px;text-align:center;cursor:pointer;border:none}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--gold)}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-green{background:var(--green);color:#fff}
+.menu-btn{display:none;font-size:22px;cursor:pointer;color:var(--navy)}
+.page-hero{background:linear-gradient(90deg,var(--navy),#1A3A5E);color:#fff;padding:55px 5%;text-align:center}
+.page-hero small{color:var(--gold2);letter-spacing:3px;font-weight:800;font-size:12px;text-transform:uppercase}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:44px;margin:10px 0 8px}
+.page-hero p{color:#D6D6D6;max-width:650px;margin:auto}
+.breadcrumb{margin-top:14px;font-size:13px;color:#aaa}.breadcrumb a{color:#fff}
+.search-bar{max-width:700px;margin:22px auto 0;display:flex;gap:8px;background:#fff;padding:8px;border-radius:30px;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.search-bar input{flex:1;border:none;outline:none;padding:10px 16px;font-family:inherit;font-size:14px;border-radius:20px}
+.search-bar button{background:var(--gold);color:#fff;border:none;padding:10px 22px;border-radius:20px;font-weight:700;cursor:pointer}
+.wrap{max-width:1200px;margin:auto;padding:45px 5%}
+.featured-book{display:grid;grid-template-columns:.9fr 1.1fr;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.07);margin-bottom:40px}
+.featured-book .cover{background:var(--navy);display:grid;place-items:center;padding:35px;position:relative}
+.featured-book .cover img{width:240px;height:350px;object-fit:cover;border-radius:8px;box-shadow:0 20px 40px rgba(0,0,0,.4);background:#ddd}
+.featured-book .cover .badge{position:absolute;top:20px;left:20px;background:var(--gold);color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800}
+.featured-body{padding:32px}
+.featured-body small{color:var(--gold);font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+.featured-body h2{font-family:'Playfair Display',serif;font-size:32px;color:var(--navy);margin:8px 0 8px;line-height:1.15}
+.featured-body p{color:var(--grey);font-size:14.5px}
+.stars{color:var(--gold);margin:10px 0}
+.meta{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0;font-size:13px}
+.meta span{background:var(--cream);padding:6px 12px;border-radius:20px}
+.meta b{color:var(--navy)}
+.price-row{display:flex;align-items:center;gap:14px;margin:16px 0}
+.price-row b{font-size:28px;color:var(--navy)}
+.price-row s{color:#999}
+.price-row span{background:#E8F5E9;color:#1B7A2F;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.chapters{margin:14px 0;font-size:14px}
+.chapters li{margin-left:18px;color:var(--grey);padding:2px 0}
+.section-title{font-family:'Playfair Display',serif;font-size:28px;color:var(--navy);margin-bottom:6px;text-align:center}
+.section-sub{text-align:center;color:var(--grey);margin-bottom:26px}
+.books-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.book-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.book-card .img-wrap{background:var(--cream);padding:22px;text-align:center;position:relative}
+.book-card .img-wrap img{height:230px;width:160px;object-fit:cover;margin:auto;border-radius:6px;box-shadow:0 12px 22px rgba(0,0,0,.2);background:#ddd}
+.book-card .img-wrap .cat{position:absolute;top:14px;left:14px;background:#fff;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;color:var(--navy)}
+.book-card-body{padding:20px;flex:1;display:flex;flex-direction:column}
+.book-card-body h3{font-family:'Playfair Display',serif;color:var(--navy);font-size:19px;line-height:1.3}
+.book-card-body p{color:var(--grey);font-size:13.5px;margin:6px 0;flex:1}
+.book-card-body .stars{margin:6px 0;font-size:13px}
+.book-price{display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+.book-price b{font-size:19px;color:var(--navy)}
+.book-price s{font-size:13px;color:#999}
+.book-actions{display:flex;gap:8px}
+.book-actions .btn{flex:1;padding:11px 10px;font-size:13px}
+.btn-outline{border:2px solid var(--navy);color:var(--navy);background:#fff}
+.free-box{background:linear-gradient(90deg,var(--gold),#D9B83A);border-radius:18px;padding:30px;display:grid;grid-template-columns:1fr .6fr;gap:20px;align-items:center;margin-top:45px;color:#fff}
+.free-box h3{font-family:'Playfair Display',serif;font-size:26px;color:#fff;line-height:1.2}
+.free-box p{color:#FFF8E0;font-size:14px;margin:8px 0}
+.free-box input{width:100%;padding:12px 14px;border:none;border-radius:10px;font-family:inherit;margin-bottom:10px}
+.how{background:#fff;border-radius:18px;padding:30px;margin-top:40px}
+.how h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--navy);text-align:center}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px;text-align:center}
+.how-step{background:var(--cream);padding:20px 14px;border-radius:14px;border:1px solid var(--line)}
+.how-step b{width:38px;height:38px;background:var(--gold);color:#fff;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px}
+.how-step h4{color:var(--navy);font-size:14px}
+.how-step p{font-size:13px;color:var(--grey)}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:28px;position:relative;max-height:90vh;overflow:auto}
+.modal-box .close{position:absolute;right:16px;top:12px;font-size:22px;cursor:pointer}
+.modal-box h3{font-family:'Playfair Display',serif;color:var(--navy);font-size:22px}
+.modal-box p{color:var(--grey);font-size:14px;margin:8px 0}
+.modal-box label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px;color:var(--navy)}
+.modal-box input,.modal-box select{width:100%;padding:12px 14px;border:1px solid #DDD;border-radius:10px;font-family:inherit}
+.mpesa-box{background:#E8F5E9;border:1px dashed #25D366;padding:14px;border-radius:12px;text-align:center;margin:14px 0}
+.mpesa-box b{font-size:20px;color:#1B7A2F}
+footer{background:#0A1E35;color:#CFCFCF;margin-top:60px}
+.footer-inner{max-width:1200px;margin:auto;padding:45px 5% 20px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;font-family:'Playfair Display',serif;margin-bottom:14px}
+footer a{display:block;padding:5px 0;font-size:14px}
+footer a:hover{color:var(--gold2)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);text-align:center;padding:18px;font-size:13px}
+.whatsapp{position:fixed;right:18px;bottom:18px;width:58px;height:58px;background:#25D366;color:#fff;border-radius:50%;display:grid;place-items:center;font-size:28px;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:200}
+@media(max-width:900px){nav{display:none}.menu-btn{display:block}.featured-book{grid-template-columns:1fr}.books-grid{grid-template-columns:1fr 1fr}.how-grid{grid-template-columns:repeat(2,1fr)}.free-box{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr}.page-hero h1{font-size:32px}}
+@media(max-width:520px){.books-grid,.how-grid,.footer-inner{grid-template-columns:1fr}.search-bar{flex-direction:column;border-radius:16px}.search-bar button{width:100%}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-inner"><span><i class="fa-solid fa-envelope"></i> <a data-email href="mailto:prof.[name]@gmail.com">prof.[name]@gmail.com</a> &nbsp;|&nbsp; <i class="fa-solid fa-phone"></i> <a data-phone href="tel:+254700000000">+254 700 000 000</a></span><span><a href="contact.html">Book A Session →</a></span></div></div>
+
+<header><div class="nav">
+<a href="index.html" class="logo"><div class="logo-icon"><i class="fa-solid fa-book-open"></i></div><div><b>Prof. [NAME]</b><small>Educator • Author • Speaker</small></div></a>
+<nav id="mainNav"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="conferences.html">Conferences</a><a href="books.html" class="active">Books</a><a href="testimonials.html">Testimonials</a><a href="contact.html">Contact</a></nav>
+<a href="contact.html" class="btn btn-gold">Book Me</a>
+<div class="menu-btn" onclick="document.getElementById('mainNav').style.display=document.getElementById('mainNav').style.display==='flex'?'none':'flex';document.getElementById('mainNav').style.flexDirection='column';document.getElementById('mainNav').style.position='absolute';document.getElementById('mainNav').style.top='70px';document.getElementById('mainNav').style.right='5%';document.getElementById('mainNav').style.background='#fff';document.getElementById('mainNav').style.padding='18px';document.getElementById('mainNav').style.borderRadius='12px';document.getElementById('mainNav').style.boxShadow='0 10px 25px rgba(0,0,0,.15)'">☰</div>
+</div></header>
+
+<div class="page-hero"><small>Books & Resources</small><h1>Books That Guide & Inspire</h1><p>Written from real classrooms, counselling rooms and life experience. Pay with M-Pesa, get your PDF instantly.</p><div class="breadcrumb"><a href="index.html">Home</a> / Books</div>
+<div class="search-bar"><input id="searchInput" type="text" placeholder="Search books... e.g. discipline, purpose, leadership" onkeyup="searchBooks()"><button onclick="searchBooks()">Search</button></div></div>
+
+<div class="wrap">
+
+<!-- DYNAMIC BOOKS FROM ADMIN -->
+<div id="dynamicBooksWrap" style="display:none">
+  <h3 class="section-title">All Books</h3><p class="section-sub">Tap Buy Now to pay with M-Pesa. You will get download link on WhatsApp.</p>
+  <div class="books-grid" id="dynamicBooks"></div>
+</div>
+
+<!-- STATIC FALLBACK -->
+<div id="staticBooksWrap">
+<!-- FEATURED -->
+<div class="featured-book">
+  <div class="cover"><span class="badge">★ BESTSELLER</span><img src="book1.jpg" alt="Featured Book"></div>
+  <div class="featured-body"><small>Featured Book</small><h2>The Disciplined Learner</h2><div class="stars">★★★★★ <span style="color:var(--grey);font-size:13px">(214 reviews)</span></div><p>How students build focus, habits and excellence — even when motivation is low. This book has helped thousands of students in Kenya change their results and their character. Practical, simple, and full of real stories.</p>
+  <div class="meta"><span>📖 <b>180 Pages</b></span><span>📄 <b>PDF + Hardcopy</b></span><span>🌍 <b>English</b></span></div>
+  <ul class="chapters"><li>Chapter 1: Why Discipline Beats Motivation</li><li>Chapter 2: The Morning Routine of Top Students</li><li>Chapter 3: How To Focus In A Distracted World</li></ul>
+  <div class="price-row"><b>KSh 1,200</b><s>KSh 1,800</s><span>SAVE 33%</span></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-gold" onclick="openBuy('The Disciplined Learner',1200)">Buy Now — M-Pesa →</button><button class="btn btn-navy" onclick="openPreview('The Disciplined Learner')">Read Free Preview</button></div></div>
+</div>
+
+<!-- GRID -->
+<h3 class="section-title">All Books</h3><p class="section-sub">Tap Buy Now to pay with M-Pesa. You will get download link on WhatsApp.</p>
+<div class="books-grid" id="booksGrid">
+  <div class="book-card" data-title="Guided For Purpose"><div class="img-wrap"><span class="cat">Counselling</span><img src="book2.jpg" alt="Book"></div><div class="book-card-body"><h3>Guided For Purpose</h3><p>Counselling, faith and finding direction in life when you feel lost.</p><div class="stars">★★★★★ (98)</div><div class="book-price"><span><b>KSh 1,500</b> <s>KSh 2,000</s></span><span>📄 PDF</span></div><div class="book-actions"><button class="btn btn-gold" onclick="openBuy('Guided For Purpose',1500)">Buy Now</button><button class="btn btn-outline" onclick="openPreview('Guided For Purpose')">Preview</button></div></div></div>
+  <div class="book-card" data-title="Lead With Character"><div class="img-wrap"><span class="cat">Leadership</span><img src="book3.jpg" alt="Book"></div><div class="book-card-body"><h3>Lead With Character</h3><p>Leadership lessons for teachers, students and young leaders.</p><div class="stars">★★★★★ (156)</div><div class="book-price"><span><b>KSh 1,000</b> <s>KSh 1,500</s></span><span>📄 PDF</span></div><div class="book-actions"><button class="btn btn-gold" onclick="openBuy('Lead With Character',1000)">Buy Now</button><button class="btn btn-outline" onclick="openPreview('Lead With Character')">Preview</button></div></div></div>
+  <div class="book-card" data-title="Parenting With Wisdom"><div class="img-wrap"><span class="cat">Parenting</span><img src="book4.jpg" alt="Book"></div><div class="book-card-body"><h3>Parenting With Wisdom</h3><p>How parents can guide, discipline and love without breaking their children.</p><div class="stars">★★★★☆ (87)</div><div class="book-price"><span><b>KSh 1,200</b> <s>KSh 1,700</s></span><span>📄 PDF</span></div><div class="book-actions"><button class="btn btn-gold" onclick="openBuy('Parenting With Wisdom',1200)">Buy Now</button><button class="btn btn-outline" onclick="openPreview('Parenting With Wisdom')">Preview</button></div></div></div>
+  <div class="book-card" data-title="Faith And Focus"><div class="img-wrap"><span class="cat">Faith</span><img src="book5.jpg" alt="Book"></div><div class="book-card-body"><h3>Faith And Focus</h3><p>Short daily devotions for students and professionals who want to stay focused.</p><div class="stars">★★★★★ (64)</div><div class="book-price"><span><b>KSh 800</b> <s>KSh 1,200</s></span><span>📄 PDF</span></div><div class="book-actions"><button class="btn btn-gold" onclick="openBuy('Faith And Focus',800)">Buy Now</button><button class="btn btn-outline" onclick="openPreview('Faith And Focus')">Preview</button></div></div></div>
+  <div class="book-card" data-title="The Teacher Who Inspires"><div class="img-wrap"><span class="cat">Education</span><img src="book6.jpg" alt="Book"></div><div class="book-card-body"><h3>The Teacher Who Inspires</h3><p>For teachers who want to be remembered, not just heard.</p><div class="stars">★★★★★ (112)</div><div class="book-price"><span><b>KSh 1,300</b> <s>KSh 1,800</s></span><span>📄 PDF</span></div><div class="book-actions"><button class="btn btn-gold" onclick="openBuy('The Teacher Who Inspires',1300)">Buy Now</button><button class="btn btn-outline" onclick="openPreview('The Teacher Who Inspires')">Preview</button></div></div></div>
+  <div class="book-card" data-title="Bundle All Books"><div class="img-wrap"><span class="cat">Bundle • Save 40%</span><img src="book-bundle.jpg" alt="Bundle"></div><div class="book-card-body"><h3>Complete Collection (All 5 Books)</h3><p>Get all books in one bundle. Best value for schools, parents and students.</p><div class="stars">★★★★★ (210)</div><div class="book-price"><span><b>KSh 4,500</b> <s>KSh 7,500</s></span><span>📄 5 PDFs</span></div><div class="book-actions"><button class="btn btn-gold" onclick="openBuy('Complete Collection - All Books',4500)">Buy Bundle</button><button class="btn btn-outline" onclick="openPreview('Complete Collection')">Preview</button></div></div></div>
+</div>
+</div>
+
+<!-- FREE -->
+<div class="free-box"><div><h3>Get 1 Free Chapter — No Payment</h3><p>Enter your WhatsApp number and we will send you Chapter 1 of The Disciplined Learner for free.</p></div>
+<div><form onsubmit="freeChapter(event)"><input id="freePhone" type="tel" placeholder="Your WhatsApp number e.g. +254..." required><button type="submit" class="btn btn-navy" style="width:100%">Send Me Free Chapter →</button></form></div></div>
+
+<!-- HOW TO BUY -->
+<div class="how"><h3>How To Buy — In 3 Steps</h3><div class="how-grid">
+  <div class="how-step"><b>1</b><h4>Click Buy Now</h4><p>Choose your book and enter your WhatsApp number.</p></div>
+  <div class="how-step"><b>2</b><h4>Pay With M-Pesa</h4><p>Send to Till / Number shown. Keep M-Pesa code.</p></div>
+  <div class="how-step"><b>3</b><h4>Send Code</h4><p>Send M-Pesa code on WhatsApp to confirm.</p></div>
+  <div class="how-step"><b>4</b><h4>Download PDF</h4><p>Get download link immediately on WhatsApp.</p></div>
+</div></div>
+
+</div>
+
+<!-- BUY MODAL -->
+<div class="modal" id="buyModal"><div class="modal-box"><span class="close" onclick="closeModal('buyModal')">×</span><h3 id="buyTitle">Buy Book</h3><p>Pay with M-Pesa and get your PDF on WhatsApp.</p>
+<div class="mpesa-box">Send <b id="buyPrice">KSh 1,200</b> to<br><b>M-PESA: <span data-mpesa>+254 700 000 000</span></b><br><small>Name: [PROFESSOR NAME] • Use your name as reference</small></div>
+<form onsubmit="confirmBuy(event)"><label>Your Name *</label><input id="buyName" type="text" placeholder="Full name" required><label>WhatsApp Number *</label><input id="buyPhone" type="tel" placeholder="+254..." required><label>M-Pesa Code (if you already paid)</label><input id="buyCode" type="text" placeholder="e.g. QK123ABC..."><button type="submit" class="btn btn-gold" style="width:100%;margin-top:16px">I Have Paid — Send My Book →</button></form>
+<p style="font-size:12px;text-align:center">You can also pay after sending on WhatsApp. Prof. will confirm.</p></div></div>
+
+<!-- PREVIEW MODAL -->
+<div class="modal" id="previewModal"><div class="modal-box"><span class="close" onclick="closeModal('previewModal')">×</span><h3 id="previewTitle">Preview</h3><p><b>Chapter 1 Preview:</b> "Why Discipline Beats Motivation" — In this chapter, Prof. [NAME] explains why students who wait for motivation fail, and why students who build systems succeed...</p><p><i>"Motivation will get you started. Discipline will keep you going when motivation is gone. Top students don't feel like studying every day. They have a system that makes them study even when they don't feel like it."</i></p><p>To read the full book, buy it now and get the PDF instantly.</p><button class="btn btn-gold" style="width:100%" onclick="closeModal('previewModal');openBuy(document.getElementById('previewTitle').innerText.replace('Preview: ',''),1200)">Buy Full Book →</button></div></div>
+
+<footer><div class="footer-inner"><div><h4>Prof. [NAME]</h4><p>Educator, Author, Motivational Speaker and Guidance & Counselling Psychologist.</p></div><div><h4>Quick Links</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="books.html">Books</a></div><div><h4>Services</h4><a href="services.html">Motivational Speaking</a><a href="services.html">Guidance & Counselling</a><a href="services.html">Mentorship</a><a href="conferences.html">Conferences</a></div><div><h4>Contact</h4><p>📍 <span data-location>Nairobi, Kenya</span><br>📞 <a data-phone href="tel:+254700000000">+254 700 000 000</a><br>✉️ <a data-email href="mailto:prof.[name]@gmail.com">prof.[name]@gmail.com</a></p></div></div><div class="footer-bottom">© 2026 Prof. [NAME]. All Rights Reserved.</div></footer>
+<a class="whatsapp" id="waFloat" href="https://wa.me/254700000000?text=Hello%20Prof.%20I%20want%20to%20buy%20a%20book" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script>
+var currentBook="", currentPrice=0; var CURRENT_WA="254700000000";
+function openBuy(title,price){currentBook=title;currentPrice=price;document.getElementById('buyTitle').innerText="Buy: "+title;document.getElementById('buyPrice').innerText="KSh "+price.toLocaleString();document.getElementById('buyModal').classList.add('open');}
+function openPreview(title){document.getElementById('previewTitle').innerText="Preview: "+title;document.getElementById('previewModal').classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function searchBooks(){
+  var q=document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.book-card').forEach(c=>{ var t=(c.dataset.title||c.textContent).toLowerCase(); c.style.display=t.includes(q)?'flex':'none'; });
+}
+function confirmBuy(e){
+  e.preventDefault();
+  var n=document.getElementById('buyName').value, p=document.getElementById('buyPhone').value, c=document.getElementById('buyCode').value;
+  var text="Hello Prof. I want to buy a book:%0A%0A• Book: "+encodeURIComponent(currentBook)+"%0A• Price: KSh "+currentPrice+"%0A• Name: "+encodeURIComponent(n)+"%0A• Phone: "+encodeURIComponent(p)+"%0A• M-Pesa Code: "+encodeURIComponent(c||"I will pay now");
+  window.open("https://wa.me/"+CURRENT_WA+"?text="+text,"_blank");
+}
+function freeChapter(e){
+  e.preventDefault();
+  var p=document.getElementById('freePhone').value;
+  var text="Hello Prof. I want the FREE Chapter 1 of The Disciplined Learner. My WhatsApp: "+encodeURIComponent(p);
+  window.open("https://wa.me/"+CURRENT_WA+"?text="+text,"_blank");
+}
+document.querySelectorAll('.modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m) m.classList.remove('open');});});
+</script>
+<script type="module">
+import { db, collection, onSnapshot, doc, getDoc, money } from "./firebase.js";
+getDoc(doc(db,'settings','main')).then(s=>{ if(!s.exists()) return; const d=s.data();
+  if(d.phone){ CURRENT_WA=d.phone.replace(/[^0-9]/g,''); document.querySelectorAll('[data-phone]').forEach(e=>{e.textContent=d.phone; e.href='tel:'+d.phone.replace(/\s/g,'');}); document.getElementById('waFloat').href='https://wa.me/'+CURRENT_WA+'?text=Hello%20Prof.%20I%20want%20to%20buy%20a%20book'; }
+  if(d.email){ document.querySelectorAll('[data-email]').forEach(e=>{e.textContent=d.email; e.href='mailto:'+d.email;}); }
+  if(d.mpesa){ document.querySelectorAll('[data-mpesa]').forEach(e=>{e.textContent=d.mpesa;}); }
+  if(d.location){ document.querySelectorAll('[data-location]').forEach(e=>{e.textContent=d.location;}); }
+});
+onSnapshot(collection(db,'books'), snap=>{
+  if(snap.empty) return;
+  document.getElementById('staticBooksWrap').style.display='none';
+  document.getElementById('dynamicBooksWrap').style.display='block';
+  const el=document.getElementById('dynamicBooks');
+  el.innerHTML = snap.docs.map(d=>{ const b=d.data(); const soldOut=b.status==='Sold Out';
+    return `<div class="book-card" data-title="${b.title}"><div class="img-wrap"><span class="cat">${b.status||'Available'}</span><img src="${b.cover||b.image||'book1.jpg'}"></div><div class="book-card-body"><h3>${b.title}</h3><p>${b.description||''} • ${b.author||''}</p><div class="stars">★★★★★</div><div class="book-price"><span><b>${money(b.price)}</b> ${b.oldPrice?`<s>${money(b.oldPrice)}</s>`:''}</span><span>📄 PDF</span></div><div class="book-actions"><button class="btn btn-gold" onclick="openBuy('${b.title.replace(/'/g,"")}',${b.price||0})" ${soldOut?'disabled style="background:#999"':''}>${soldOut?'Sold Out':'Buy Now'}</button><button class="btn btn-outline" onclick="openPreview('${b.title.replace(/'/g,"")}')">Preview</button></div></div></div>`;
+  }).join('');
+});
+</script>
+</body>
+</html>

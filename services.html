@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services | Prof. [NAME] - Speaking, Counselling & Mentorship</title>
+<meta name="description" content="Book motivational speaking, guidance & counselling, and mentorship with Prof. [NAME].">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--navy:#0F2A4A;--gold:#C9A227;--gold2:#E8C84A;--cream:#F8F6F0;--grey:#5A6573;--line:#E8E0C8;--green:#25D366}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:#1A1A1A;line-height:1.7}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.topbar{background:var(--navy);color:#fff;font-size:13px;padding:8px 5%}
+.topbar-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.topbar i{color:var(--gold);margin-right:6px}
+header{background:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 18px rgba(0,0,0,.08)}
+.nav{max-width:1200px;margin:auto;padding:14px 5%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:48px;height:48px;background:var(--navy);color:var(--gold);display:grid;place-items:center;border-radius:50%;font-size:22px;border:2px solid var(--gold)}
+.logo b{font-family:'Playfair Display',serif;font-size:22px;line-height:1;color:var(--navy);display:block}
+.logo small{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase}
+nav{display:flex;gap:26px;align-items:center}
+nav a{font-size:14px;font-weight:600;color:#333}
+nav a.active,nav a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:13px 24px;border-radius:30px;font-weight:700;font-size:14px;text-align:center;cursor:pointer;border:none}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--gold)}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-green{background:var(--green);color:#fff}
+.menu-btn{display:none;font-size:22px;cursor:pointer;color:var(--navy)}
+.page-hero{background:linear-gradient(90deg,var(--navy),#1A3A5E);color:#fff;padding:55px 5% 35px;text-align:center}
+.page-hero small{color:var(--gold2);letter-spacing:3px;font-weight:800;font-size:12px;text-transform:uppercase}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:44px;margin:10px 0 8px}
+.page-hero p{color:#D6D6D6;max-width:650px;margin:auto}
+.breadcrumb{margin-top:14px;font-size:13px;color:#aaa}.breadcrumb a{color:#fff}
+.tabs{max-width:800px;margin:28px auto 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tab-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);padding:10px 20px;border-radius:25px;font-weight:700;font-size:13px;cursor:pointer}
+.tab-btn.active{background:var(--gold);border-color:var(--gold)}
+.wrap{max-width:1200px;margin:auto;padding:45px 5%}
+.service-detail{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.07);display:grid;grid-template-columns:1fr 1fr;margin-bottom:35px}
+.service-detail.reverse{grid-template-columns:1fr 1fr}
+.service-detail.reverse .service-img{order:2}
+.service-img{position:relative;min-height:340px}
+.service-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#ddd}
+.service-img .price-tag{position:absolute;top:18px;left:18px;background:var(--gold);color:#fff;padding:8px 16px;border-radius:20px;font-weight:800;font-size:14px;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.service-body{padding:32px}
+.service-body small{color:var(--gold);font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+.service-body h2{font-family:'Playfair Display',serif;font-size:29px;color:var(--navy);margin:8px 0 10px;line-height:1.2}
+.service-body p{color:var(--grey);font-size:14.5px}
+.service-body .includes{margin:16px 0;list-style:none}
+.service-body .includes li{padding:7px 0 7px 28px;position:relative;font-size:14px;font-weight:500}
+.service-body .includes li:before{content:"✓";position:absolute;left:0;top:7px;width:20px;height:20px;background:var(--cream);color:var(--gold);border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800}
+.meta{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0;font-size:13px;color:#555}
+.meta span{background:var(--cream);padding:6px 12px;border-radius:20px}
+.meta b{color:var(--navy)}
+.book-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.how{background:#fff;border-radius:18px;padding:32px;margin-bottom:35px}
+.how h3{font-family:'Playfair Display',serif;font-size:26px;color:var(--navy);text-align:center}
+.how p.sub{text-align:center;color:var(--grey);margin-bottom:24px}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.how-step{background:var(--cream);padding:22px 16px;border-radius:14px;border:1px solid var(--line)}
+.how-step b{width:38px;height:38px;background:var(--gold);color:#fff;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px}
+.how-step h4{color:var(--navy);font-size:15px}
+.how-step p{font-size:13px;color:var(--grey)}
+.booking{background:var(--navy);color:#fff;border-radius:20px;padding:36px;display:grid;grid-template-columns:1fr 1.2fr;gap:30px}
+.booking h3{font-family:'Playfair Display',serif;font-size:28px;line-height:1.2}
+.booking p{color:#D6D6D6;font-size:14px;margin:10px 0}
+.booking ul{list-style:none;margin-top:16px;font-size:14px}
+.booking ul li{padding:7px 0}
+.booking ul li i{color:var(--gold2);margin-right:8px}
+.form-card{background:#fff;color:#1A1A1A;border-radius:16px;padding:24px}
+.form-card h4{font-family:'Playfair Display',serif;color:var(--navy);font-size:20px}
+.form-card p{color:var(--grey);font-size:13px}
+.form-card label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px;color:var(--navy)}
+.form-card input,.form-card select,.form-card textarea{width:100%;padding:12px 14px;border:1px solid #DDD;border-radius:10px;font-family:inherit;font-size:14px;background:#FAFAFA}
+.form-card textarea{height:80px;resize:vertical}
+.form-card .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:12px;color:var(--grey);margin-top:10px;text-align:center}
+.note b{color:var(--navy)}
+.faq{margin-top:40px}
+.faq h3{font-family:'Playfair Display',serif;font-size:26px;color:var(--navy);text-align:center;margin-bottom:20px}
+.faq-item{background:#fff;border-radius:12px;padding:18px 20px;margin-bottom:12px;box-shadow:0 6px 15px rgba(0,0,0,.04)}
+.faq-item b{color:var(--navy)}
+.faq-item p{color:var(--grey);font-size:14px;margin-top:6px}
+footer{background:#0A1E35;color:#CFCFCF;margin-top:60px}
+.footer-inner{max-width:1200px;margin:auto;padding:45px 5% 20px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;font-family:'Playfair Display',serif;margin-bottom:14px}
+footer a{display:block;padding:5px 0;font-size:14px}
+footer a:hover{color:var(--gold2)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);text-align:center;padding:18px;font-size:13px}
+.whatsapp{position:fixed;right:18px;bottom:18px;width:58px;height:58px;background:#25D366;color:#fff;border-radius:50%;display:grid;place-items:center;font-size:28px;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:200}
+@media(max-width:900px){nav{display:none}.menu-btn{display:block}.service-detail,.service-detail.reverse{grid-template-columns:1fr}.service-detail.reverse .service-img{order:0}.service-img{height:260px;position:relative}.how-grid{grid-template-columns:repeat(2,1fr)}.booking{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr}.page-hero h1{font-size:32px}}
+@media(max-width:520px){.how-grid,.footer-inner{grid-template-columns:1fr}.form-card .row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-inner"><span><i class="fa-solid fa-envelope"></i> <a data-email href="mailto:prof.[name]@gmail.com">prof.[name]@gmail.com</a> &nbsp;|&nbsp; <i class="fa-solid fa-phone"></i> <a data-phone href="tel:+254700000000">+254 700 000 000</a></span><span><a href="contact.html">Book A Session →</a></span></div></div>
+
+<header><div class="nav">
+<a href="index.html" class="logo"><div class="logo-icon"><i class="fa-solid fa-book-open"></i></div><div><b>Prof. [NAME]</b><small>Educator • Author • Speaker</small></div></a>
+<nav id="mainNav"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html" class="active">Services</a><a href="conferences.html">Conferences</a><a href="books.html">Books</a><a href="testimonials.html">Testimonials</a><a href="contact.html">Contact</a></nav>
+<a href="contact.html" class="btn btn-gold">Book Me</a>
+<div class="menu-btn" onclick="document.getElementById('mainNav').style.display=document.getElementById('mainNav').style.display==='flex'?'none':'flex';document.getElementById('mainNav').style.flexDirection='column';document.getElementById('mainNav').style.position='absolute';document.getElementById('mainNav').style.top='70px';document.getElementById('mainNav').style.right='5%';document.getElementById('mainNav').style.background='#fff';document.getElementById('mainNav').style.padding='18px';document.getElementById('mainNav').style.borderRadius='12px';document.getElementById('mainNav').style.boxShadow='0 10px 25px rgba(0,0,0,.15)'">☰</div>
+</div></header>
+
+<div class="page-hero"><small>Services</small><h1>How I Can Help You</h1><p>Choose what you need — a talk that inspires, a session that heals, or mentorship that guides.</p><div class="breadcrumb"><a href="index.html">Home</a> / Services</div>
+<div class="tabs"><button class="tab-btn active" onclick="filterService('all',this)">All Services</button><button class="tab-btn" onclick="filterService('speaking',this)">🎤 Speaking</button><button class="tab-btn" onclick="filterService('counselling',this)">❤️ Counselling</button><button class="tab-btn" onclick="filterService('mentorship',this)">🎓 Mentorship</button></div></div>
+
+<div class="wrap">
+
+<!-- DYNAMIC SERVICES FROM ADMIN / FIREBASE - Shows when admin has data -->
+<div id="dynamicServices"></div>
+
+<!-- STATIC FALLBACK - Your original 3, hidden automatically when Firebase has data -->
+<div id="staticServices">
+<!-- 1. SPEAKING -->
+<div class="service-detail" data-cat="speaking" id="speaking">
+  <div class="service-img"><img src="speaking.jpg" alt="Speaking"><div class="price-tag">From KSh 25,000 / Event</div></div>
+  <div class="service-body"><small>01 • Motivational Speaking</small><h2>Talks That Inspire Action, Not Just Applause</h2><p>For schools, churches, companies and conferences. Every talk is prepared for your audience — students, teachers, staff or parents — with real stories, humour and practical lessons.</p>
+    <div class="meta"><span>⏱ <b>1 - 2 Hours</b></span><span>👥 <b>20 - 2,000 People</b></span><span>📍 <b>Anywhere in Kenya</b></span></div>
+    <ul class="includes"><li>Pre-event call to understand your audience</li><li>Customised talk + Q&A session</li><li>Free handout / action worksheet for audience</li><li>Photos & short video recap (on request)</li></ul>
+    <div class="book-row"><a href="#booking" class="btn btn-navy" onclick="setService('Motivational Speaking')">Book This Talk →</a><a href="https://wa.me/254700000000?text=Hello%20Prof.%20I%20want%20to%20book%20you%20for%20a%20talk" class="btn btn-green">WhatsApp →</a></div>
+  </div>
+</div>
+
+<!-- 2. COUNSELLING -->
+<div class="service-detail reverse" data-cat="counselling" id="counselling">
+  <div class="service-img"><img src="counselling.jpg" alt="Counselling"><div class="price-tag">KSh 2,500 / Session</div></div>
+  <div class="service-body"><small>02 • Guidance & Counselling</small><h2>Private, Confidential. A Safe Place To Be Heard.</h2><p>One-on-one sessions for students, parents, couples and professionals dealing with stress, academic pressure, relationships, grief, addiction or life direction. Online or in-person in Nairobi.</p>
+    <div class="meta"><span>⏱ <b>50 Minutes</b></span><span>💻 <b>Online / In-Person</b></span><span>🔒 <b>100% Confidential</b></span></div>
+    <ul class="includes"><li>First session: Understanding your story</li><li>Personal action plan after each session</li><li>Follow-up check-in on WhatsApp</li><li>Referral to specialist if needed</li></ul>
+    <div class="book-row"><a href="#booking" class="btn btn-navy" onclick="setService('Guidance & Counselling')">Book A Session →</a><a href="https://wa.me/254700000000?text=Hello%20Prof.%20I%20need%20a%20counselling%20session" class="btn btn-green">WhatsApp →</a></div>
+  </div>
+</div>
+
+<!-- 3. MENTORSHIP -->
+<div class="service-detail" data-cat="mentorship" id="mentorship">
+  <div class="service-img"><img src="mentorship.jpg" alt="Mentorship"><div class="price-tag">KSh 5,000 / Month</div></div>
+  <div class="service-body"><small>03 • Mentorship & Coaching</small><h2>Long-Term Mentorship For Students & Young Leaders</h2><p>Not a one-day talk. A 3-month journey to build discipline, focus, confidence and academic excellence. For Form 1-4 students, university students and young professionals.</p>
+    <div class="meta"><span>⏱ <b>3 Months</b></span><span>📞 <b>Weekly Call</b></span><span>📚 <b>Books + Worksheets</b></span></div>
+    <ul class="includes"><li>Weekly 1-on-1 mentorship call (30 min)</li><li>Monthly goal-setting + progress report for parents</li><li>Free copy of 1 book by Prof. [NAME]</li><li>Access to private WhatsApp group</li></ul>
+    <div class="book-row"><a href="#booking" class="btn btn-navy" onclick="setService('Mentorship & Coaching')">Join Mentorship →</a><a href="https://wa.me/254700000000?text=Hello%20Prof.%20I%20want%20to%20join%20mentorship" class="btn btn-green">WhatsApp →</a></div>
+  </div>
+</div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how"><h3>How Booking Works</h3><p class="sub">Simple. No stress. In 3 steps you are booked.</p><div class="how-grid">
+  <div class="how-step"><b>1</b><h4>Fill The Form</h4><p>Choose service, date and your details below.</p></div>
+  <div class="how-step"><b>2</b><h4>Pay Deposit</h4><p>Pay via M-Pesa to confirm. Details sent on WhatsApp.</p></div>
+  <div class="how-step"><b>3</b><h4>Confirmation</h4><p>You get a confirmation message + calendar invite.</p></div>
+  <div class="how-step"><b>4</b><h4>Session / Event</h4><p>We meet online or in-person. You grow.</p></div>
+</div></div>
+
+<!-- BOOKING FORM -->
+<div class="booking" id="booking">
+  <div><h3>Book Prof. [NAME] Today</h3><p>Fill this form and you will be redirected to WhatsApp with all your details — no email needed. The professor will confirm availability.</p>
+  <ul><li><i class="fa-solid fa-check"></i> Reply within 24 hours</li><li><i class="fa-solid fa-check"></i> M-Pesa: <b style="color:#fff" data-mpesa>+254 700 000 000</b> — [NAME]</li><li><i class="fa-solid fa-check"></i> Deposit: 50% for events, 100% for counselling</li><li><i class="fa-solid fa-check"></i> Cancellation: Free up to 48hrs before</li></ul>
+  <div style="margin-top:22px"><a href="conferences.html" class="btn btn-white">See Upcoming Conferences →</a></div></div>
+  <div class="form-card"><h4>Booking Form</h4><p>It takes 30 seconds.</p>
+    <form onsubmit="sendBooking(event)">
+      <label>What do you want to book? *</label>
+      <select id="bService" required><option value="">Select Service</option><option>Motivational Speaking</option><option>Guidance & Counselling</option><option>Mentorship & Coaching</option><option>Conference / Other</option></select>
+      <div class="row2"><div><label>Your Name *</label><input id="bName" type="text" placeholder="Full name" required></div><div><label>Phone / WhatsApp *</label><input id="bPhone" type="tel" placeholder="+254..." required></div></div>
+      <div class="row2"><div><label>Preferred Date *</label><input id="bDate" type="date" required></div><div><label>Location / Mode</label><input id="bLoc" type="text" placeholder="Nairobi / Online"></div></div>
+      <label>Message</label><textarea id="bMsg" placeholder="Tell us about your school, event, or what you need help with..."></textarea>
+      <button type="submit" class="btn btn-gold" style="width:100%;margin-top:14px">Send Booking On WhatsApp →</button>
+      <div class="note">By booking you agree to be contacted on WhatsApp. Your details are <b>private</b>.</div>
+    </form>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq"><h3>Common Questions</h3>
+  <div class="faq-item"><b>Do you travel outside Nairobi?</b><p>Yes. I travel across Kenya and East Africa. Transport + accommodation is added for events outside Nairobi.</p></div>
+  <div class="faq-item"><b>Is counselling really confidential?</b><p>Yes, 100%. Nothing you share is shared with parents, schools or employers without your permission, unless there is a risk of harm.</p></div>
+  <div class="faq-item"><b>Can I pay with M-Pesa?</b><p>Yes. Send to <b data-mpesa>+254 700 000 000</b> and send the M-Pesa code on WhatsApp to confirm your booking.</p></div>
+  <div class="faq-item"><b>Do you offer free talks for schools?</b><p>For a limited number of public schools per term, yes. Contact me to apply.</p></div>
+</div>
+
+</div>
+
+<footer><div class="footer-inner"><div><h4>Prof. [NAME]</h4><p>Educator, Author, Motivational Speaker and Guidance & Counselling Psychologist.</p></div><div><h4>Quick Links</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="books.html">Books</a></div><div><h4>Services</h4><a href="services.html">Motivational Speaking</a><a href="services.html">Guidance & Counselling</a><a href="services.html">Mentorship</a><a href="conferences.html">Conferences</a></div><div><h4>Contact</h4><p>📍 <span data-location>Nairobi, Kenya</span><br>📞 <a data-phone href="tel:+254700000000">+254 700 000 000</a><br>✉️ <a data-email href="mailto:prof.[name]@gmail.com">prof.[name]@gmail.com</a></p></div></div><div class="footer-bottom">© 2026 Prof. [NAME]. All Rights Reserved.</div></footer>
+<a class="whatsapp" id="waFloat" href="https://wa.me/254700000000?text=Hello%20Prof." target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script>
+function setService(s){document.getElementById('bService').value=s;document.getElementById('booking').scrollIntoView({behavior:'smooth'});}
+function filterService(cat,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  document.querySelectorAll('.service-detail').forEach(el=>{el.style.display=(cat==='all'||el.dataset.cat===cat)?'grid':'none';});
+}
+let CURRENT_WA='254700000000';
+function sendBooking(e){
+  e.preventDefault();
+  var s=document.getElementById('bService').value, n=document.getElementById('bName').value, p=document.getElementById('bPhone').value, d=document.getElementById('bDate').value, l=document.getElementById('bLoc').value, m=document.getElementById('bMsg').value;
+  var text="Hello Prof. I want to book:%0A%0A• Service: "+encodeURIComponent(s)+"%0A• Name: "+encodeURIComponent(n)+"%0A• Phone: "+encodeURIComponent(p)+"%0A• Date: "+encodeURIComponent(d)+"%0A• Location: "+encodeURIComponent(l)+"%0A• Message: "+encodeURIComponent(m);
+  window.open("https://wa.me/"+CURRENT_WA+"?text="+text,"_blank");
+}
+</script>
+<script type="module">
+import { db, collection, onSnapshot, doc, getDoc, money } from "./firebase.js";
+let waNumber='254700000000';
+getDoc(doc(db,'settings','main')).then(s=>{ if(!s.exists()) return; const d=s.data();
+  if(d.phone){ waNumber=d.phone.replace(/[^0-9]/g,''); CURRENT_WA=waNumber; document.querySelectorAll('[data-phone]').forEach(e=>{e.textContent=d.phone; e.href='tel:'+d.phone.replace(/\s/g,'');}); document.getElementById('waFloat').href='https://wa.me/'+waNumber+'?text=Hello%20Prof.'; }
+  if(d.email){ document.querySelectorAll('[data-email]').forEach(e=>{e.textContent=d.email; e.href='mailto:'+d.email;}); }
+  if(d.mpesa){ document.querySelectorAll('[data-mpesa]').forEach(e=>{e.textContent=d.mpesa;}); }
+  if(d.location){ document.querySelectorAll('[data-location]').forEach(e=>{e.textContent=d.location;}); }
+});
+onSnapshot(collection(db,'services'), snap=>{
+  if(snap.empty) return;
+  document.getElementById('staticServices').style.display='none';
+  const dyn=document.getElementById('dynamicServices');
+  dyn.innerHTML = snap.docs.map((docSnap,i)=>{
+    const s=docSnap.data(); const rev = i%2===1 ? ' reverse' : ''; const num=String(i+1).padStart(2,'0');
+    const msg=encodeURIComponent("Hello Prof. I want to book: "+s.title+" - "+money(s.price));
+    return `<div class="service-detail${rev}" data-cat="all"><div class="service-img"><img src="${s.image||'speaking.jpg'}"><div class="price-tag">${money(s.price)}</div></div><div class="service-body"><small>${num} • ${s.title}</small><h2>${s.title}</h2><p>${s.description||''}</p><div class="meta"><span>⏱ <b>By Arrangement</b></span><span>📍 <b>Anywhere in Kenya</b></span></div><div class="book-row"><a href="#booking" class="btn btn-navy" onclick="setService('${s.title.replace(/'/g,"")}')">Book This →</a><a href="https://wa.me/${waNumber}?text=${msg}" class="btn btn-green">WhatsApp →</a></div></div></div>`;
+  }).join('');
+  const sel=document.getElementById('bService');
+  if(sel){ sel.innerHTML='<option value="">Select Service</option>' + snap.docs.map(d=>`<option>${d.data().title}</option>`).join('') + '<option>Conference / Other</option>'; }
+});
+</script>
+</body>
+</html>

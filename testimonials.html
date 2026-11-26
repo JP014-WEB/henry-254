@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testimonials & Gallery | Prof. [NAME]</title>
+<meta name="description" content="What students, teachers, parents and organisations say about Prof. [NAME].">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--navy:#0F2A4A;--gold:#C9A227;--gold2:#E8C84A;--cream:#F8F6F0;--grey:#5A6573;--line:#E8E0C8;--green:#25D366}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:#1A1A1A;line-height:1.7}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.topbar{background:var(--navy);color:#fff;font-size:13px;padding:8px 5%}
+.topbar-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.topbar i{color:var(--gold);margin-right:6px}
+header{background:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 18px rgba(0,0,0,.08)}
+.nav{max-width:1200px;margin:auto;padding:14px 5%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:48px;height:48px;background:var(--navy);color:var(--gold);display:grid;place-items:center;border-radius:50%;font-size:22px;border:2px solid var(--gold)}
+.logo b{font-family:'Playfair Display',serif;font-size:22px;line-height:1;color:var(--navy);display:block}
+.logo small{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase}
+nav{display:flex;gap:26px;align-items:center}
+nav a{font-size:14px;font-weight:600;color:#333}
+nav a.active,nav a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:12px 22px;border-radius:30px;font-weight:700;font-size:14px;text-align:center;cursor:pointer;border:none}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--gold)}
+.btn-white{background:#fff;color:var(--navy)}
+.menu-btn{display:none;font-size:22px;cursor:pointer;color:var(--navy)}
+.page-hero{background:linear-gradient(90deg,var(--navy),#1A3A5E);color:#fff;padding:55px 5%;text-align:center}
+.page-hero small{color:var(--gold2);letter-spacing:3px;font-weight:800;font-size:12px;text-transform:uppercase}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:44px;margin:10px 0 8px}
+.page-hero p{color:#D6D6D6;max-width:650px;margin:auto}
+.breadcrumb{margin-top:14px;font-size:13px;color:#aaa}.breadcrumb a{color:#fff}
+.wrap{max-width:1200px;margin:auto;padding:45px 5%}
+.rating-summary{background:#fff;border-radius:18px;padding:28px;display:grid;grid-template-columns:.8fr 1.2fr;gap:25px;align-items:center;box-shadow:0 10px 25px rgba(0,0,0,.06);margin-bottom:30px}
+.rating-big{text-align:center}
+.rating-big b{font-family:'Playfair Display',serif;font-size:52px;color:var(--navy);display:block;line-height:1}
+.rating-big .stars{color:var(--gold);font-size:22px;margin:6px 0}
+.rating-big p{color:var(--grey);font-size:13px}
+.rating-bars{font-size:13px}
+.rating-bar{display:flex;align-items:center;gap:10px;margin:6px 0}
+.rating-bar .bar{flex:1;height:9px;background:#EEE;border-radius:10px;overflow:hidden}
+.rating-bar .bar i{display:block;height:100%;background:var(--gold)}
+.rating-bar span{width:55px;color:var(--grey)}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.filter-btn{background:#fff;border:1px solid var(--line);padding:9px 18px;border-radius:25px;font-weight:700;font-size:13px;cursor:pointer}
+.filter-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi-card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 10px 25px rgba(0,0,0,.05);position:relative;display:flex;flex-direction:column}
+.testi-card:before{content:"“";position:absolute;top:8px;right:18px;font-family:'Playfair Display',serif;font-size:70px;color:var(--cream);line-height:1}
+.testi-card .stars{color:var(--gold);font-size:14px}
+.testi-card p{font-style:italic;color:#444;font-size:14.5px;margin:12px 0;flex:1}
+.testi-person{display:flex;gap:12px;align-items:center;border-top:1px solid #EEE;padding-top:14px}
+.testi-person img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#ddd;border:2px solid var(--gold)}
+.testi-person b{color:var(--navy);font-size:14px;display:block;line-height:1.2}
+.testi-person small{color:var(--grey);font-size:12px}
+.testi-tag{display:inline-block;background:var(--cream);color:var(--gold);border:1px solid var(--gold);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;margin-top:8px}
+.testi-card.featured{background:var(--navy);color:#fff;grid-column:span 2}
+.testi-card.featured p{color:#E8E8E8;font-size:16px}
+.testi-card.featured b{color:#fff}
+.testi-card.featured small{color:#D6D6D6}
+.video-section{background:#fff;border-radius:18px;padding:30px;margin-top:40px;text-align:center}
+.video-section h3{font-family:'Playfair Display',serif;font-size:26px;color:var(--navy)}
+.video-section p{color:var(--grey);margin-bottom:20px}
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.video-card{position:relative;border-radius:14px;overflow:hidden;cursor:pointer}
+.video-card img{height:180px;width:100%;object-fit:cover;background:#ddd}
+.video-card .play{position:absolute;inset:0;display:grid;place-items:center}
+.video-card .play span{width:56px;height:56px;background:var(--gold);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:20px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.video-card p{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;padding:28px 14px 12px;font-size:13px;text-align:left}
+.gallery{margin-top:40px}
+.gallery h3{font-family:'Playfair Display',serif;font-size:26px;color:var(--navy);text-align:center}
+.gallery p.sub{text-align:center;color:var(--grey);margin-bottom:20px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery-grid img{height:180px;width:100%;object-fit:cover;border-radius:12px;background:#ddd;cursor:pointer;transition:.3s}
+.gallery-grid img:hover{transform:scale(1.03)}
+.review-box{background:var(--navy);color:#fff;border-radius:20px;padding:34px;display:grid;grid-template-columns:1fr 1.2fr;gap:28px;margin-top:45px}
+.review-box h3{font-family:'Playfair Display',serif;font-size:28px;line-height:1.2}
+.review-box p{color:#D6D6D6;font-size:14px;margin:10px 0}
+.form-card{background:#fff;color:#1A1A1A;border-radius:16px;padding:24px}
+.form-card h4{font-family:'Playfair Display',serif;color:var(--navy);font-size:19px}
+.form-card label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px;color:var(--navy)}
+.form-card input,.form-card select,.form-card textarea{width:100%;padding:12px 14px;border:1px solid #DDD;border-radius:10px;font-family:inherit;font-size:14px;background:#FAFAFA}
+.form-card textarea{height:80px;resize:vertical}
+.stars-input{display:flex;gap:6px;font-size:26px;cursor:pointer}
+.stars-input span{color:#DDD}
+.stars-input span.active{color:var(--gold)}
+footer{background:#0A1E35;color:#CFCFCF;margin-top:60px}
+.footer-inner{max-width:1200px;margin:auto;padding:45px 5% 20px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;font-family:'Playfair Display',serif;margin-bottom:14px}
+footer a{display:block;padding:5px 0;font-size:14px}
+footer a:hover{color:var(--gold2)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);text-align:center;padding:18px;font-size:13px}
+.whatsapp{position:fixed;right:18px;bottom:18px;width:58px;height:58px;background:#25D366;color:#fff;border-radius:50%;display:grid;place-items:center;font-size:28px;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:200}
+@media(max-width:900px){nav{display:none}.menu-btn{display:block}.rating-summary{grid-template-columns:1fr}.testi-grid{grid-template-columns:1fr 1fr}.testi-card.featured{grid-column:span 1}.video-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(2,1fr)}.review-box{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr}.page-hero h1{font-size:32px}}
+@media(max-width:520px){.testi-grid,.gallery-grid,.footer-inner{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-inner"><span><i class="fa-solid fa-envelope"></i> <a data-email href="mailto:prof.[name]@gmail.com">prof.[name]@gmail.com</a> &nbsp;|&nbsp; <i class="fa-solid fa-phone"></i> <a data-phone href="tel:+254700000000">+254 700 000 000</a></span><span><a href="contact.html">Book A Session →</a></span></div></div>
+
+<header><div class="nav">
+<a href="index.html" class="logo"><div class="logo-icon"><i class="fa-solid fa-book-open"></i></div><div><b>Prof. [NAME]</b><small>Educator • Author • Speaker</small></div></a>
+<nav id="mainNav"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="conferences.html">Conferences</a><a href="books.html">Books</a><a href="testimonials.html" class="active">Testimonials</a><a href="contact.html">Contact</a></nav>
+<a href="contact.html" class="btn btn-gold">Book Me</a>
+<div class="menu-btn" onclick="document.getElementById('mainNav').style.display=document.getElementById('mainNav').style.display==='flex'?'none':'flex';document.getElementById('mainNav').style.flexDirection='column';document.getElementById('mainNav').style.position='absolute';document.getElementById('mainNav').style.top='70px';document.getElementById('mainNav').style.right='5%';document.getElementById('mainNav').style.background='#fff';document.getElementById('mainNav').style.padding='18px';document.getElementById('mainNav').style.borderRadius='12px';document.getElementById('mainNav').style.boxShadow='0 10px 25px rgba(0,0,0,.15)'">☰</div>
+</div></header>
+
+<div class="page-hero"><small>Testimonials & Gallery</small><h1>Real People. Real Change.</h1><p>Don't take my word for it. Listen to students, teachers, parents and leaders who have experienced the work.</p><div class="breadcrumb"><a href="index.html">Home</a> / Testimonials</div></div>
+
+<div class="wrap">
+
+<div class="rating-summary"><div class="rating-big"><b>4.9 / 5</b><div class="stars">★★★★★</div><p>Based on 312 reviews<br>From conferences, counselling & books</p></div>
+<div class="rating-bars">
+  <div class="rating-bar"><span>5 Stars</span><div class="bar"><i style="width:88%"></i></div><span>88%</span></div>
+  <div class="rating-bar"><span>4 Stars</span><div class="bar"><i style="width:9%"></i></div><span>9%</span></div>
+  <div class="rating-bar"><span>3 Stars</span><div class="bar"><i style="width:2%"></i></div><span>2%</span></div>
+  <div class="rating-bar"><span>2 Stars</span><div class="bar"><i style="width:1%"></i></div><span>1%</span></div>
+</div></div>
+
+<div class="filters"><button class="filter-btn active" onclick="filterTesti('all',this)">All</button><button class="filter-btn" onclick="filterTesti('speaking',this)">🎤 Speaking</button><button class="filter-btn" onclick="filterTesti('counselling',this)">❤️ Counselling</button><button class="filter-btn" onclick="filterTesti('books',this)">📚 Books</button><button class="filter-btn" onclick="filterTesti('mentorship',this)">🎓 Mentorship</button></div>
+
+<div id="dynamicTestiWrap" style="display:none"><div class="testi-grid" id="dynamicTesti"></div><div style="height:20px"></div></div>
+
+<div class="testi-grid" id="testiGrid">
+  <div class="testi-card featured" data-cat="speaking"><div class="stars">★★★★★</div><p>"Prof. [NAME] spoke at our school and changed the way our students see discipline. Within one term, our mean score improved and students became more focused. He doesn't just motivate — he gives practical systems."</p><div class="testi-person"><img src="person1.jpg" alt="Person"><div><b>Mrs. Wanjiru Kamau</b><small>Headteacher, Nairobi School</small></div></div><span class="testi-tag">MOTIVATIONAL SPEAKING</span></div>
+
+  <div class="testi-card" data-cat="counselling"><div class="stars">★★★★★</div><p>"His counselling sessions helped me find clarity and confidence. He listens without judging and guides with wisdom. I recommend him to anyone struggling."</p><div class="testi-person"><img src="person2.jpg" alt="Person"><div><b>Daniel O.</b><small>University Student</small></div></div><span class="testi-tag">COUNSELLING</span></div>
+
+  <div class="testi-card" data-cat="books"><div class="stars">★★★★★</div><p>"I bought 'The Disciplined Learner' for my son. He now wakes up early, plans his day and his grades have improved. Every parent should buy this book."</p><div class="testi-person"><img src="person3.jpg" alt="Person"><div><b>Peter Mwangi</b><small>Parent, Nakuru</small></div></div><span class="testi-tag">BOOKS</span></div>
+
+  <div class="testi-card" data-cat="mentorship"><div class="stars">★★★★★</div><p>"Mentorship with Prof. changed my daughter completely. She is now disciplined, confident and focused on her goals. The weekly reports for parents are excellent."</p><div class="testi-person"><img src="person4.jpg" alt="Person"><div><b>Mary Achieng</b><small>Parent, Kisumu</small></div></div><span class="testi-tag">MENTORSHIP</span></div>
+
+  <div class="testi-card" data-cat="speaking"><div class="stars">★★★★★</div><p>"We invited him to our church conference. 600 people attended and many said it was the best session of the year. He connects with everyone — young and old."</p><div class="testi-person"><img src="person5.jpg" alt="Person"><div><b>Pastor David K.</b><small>Church Leader, Eldoret</small></div></div><span class="testi-tag">CONFERENCE</span></div>
+
+  <div class="testi-card" data-cat="counselling"><div class="stars">★★★★★</div><p>"As a teacher, I was burnt out. Prof. helped me recover, set boundaries and love teaching again. I am forever grateful."</p><div class="testi-person"><img src="person6.jpg" alt="Person"><div><b>Ms. Grace N.</b><small>Teacher, Mombasa</small></div></div><span class="testi-tag">COUNSELLING</span></div>
+</div>
+
+<div class="video-section"><h3>Watch Him In Action</h3><p>Short clips from conferences and talks.</p><div class="video-grid">
+  <div class="video-card" onclick="openVideo('https://youtube.com')"><img src="video1.jpg" alt="Video"><div class="play"><span>▶</span></div><p>Building Discipline In Students — Nairobi 2026</p></div>
+  <div class="video-card" onclick="openVideo('https://youtube.com')"><img src="video2.jpg" alt="Video"><div class="play"><span>▶</span></div><p>Why Purpose Matters More Than Motivation</p></div>
+  <div class="video-card" onclick="openVideo('https://youtube.com')"><img src="video3.jpg" alt="Video"><div class="play"><span>▶</span></div><p>Parenting With Wisdom — Full Talk</p></div>
+</div></div>
+
+<div class="gallery"><h3>Gallery — Moments That Matter</h3><p class="sub">Conferences, schools, graduations and book launches.</p><div class="gallery-grid">
+  <img src="gallery1.jpg" alt="Gallery"><img src="gallery2.jpg" alt="Gallery"><img src="gallery3.jpg" alt="Gallery"><img src="gallery4.jpg" alt="Gallery">
+  <img src="gallery5.jpg" alt="Gallery"><img src="gallery6.jpg" alt="Gallery"><img src="gallery7.jpg" alt="Gallery"><img src="gallery8.jpg" alt="Gallery">
+</div></div>
+
+<div class="review-box"><div><h3>Have You Worked With Prof. [NAME]?</h3><p>Share your experience. Your story can inspire someone else to take the next step.</p><ul style="list-style:none;margin-top:14px;font-size:14px"><li>⭐ Your review appears after approval</li><li>⭐ You can stay anonymous if you want</li><li>⭐ Takes 30 seconds</li></ul><div style="margin-top:20px"><a href="services.html" class="btn btn-white">Book A Service →</a></div></div>
+<div class="form-card"><h4>Leave A Review</h4>
+  <form onsubmit="sendReview(event)">
+    <label>Your Name</label><input id="rName" type="text" placeholder="Your name" required>
+    <label>Service You Used</label><select id="rService"><option>Motivational Speaking</option><option>Guidance & Counselling</option><option>Mentorship</option><option>Books</option><option>Conference</option></select>
+    <label>Your Rating</label><div class="stars-input" id="starsInput"><span onclick="setStars(1)">★</span><span onclick="setStars(2)">★</span><span onclick="setStars(3)">★</span><span onclick="setStars(4)">★</span><span onclick="setStars(5)">★</span></div>
+    <label>Your Testimonial</label><textarea id="rMsg" placeholder="What changed for you after working with Prof.?" required></textarea>
+    <button type="submit" class="btn btn-gold" style="width:100%;margin-top:14px">Send Review On WhatsApp →</button>
+  </form>
+</div></div>
+
+</div>
+
+<footer><div class="footer-inner"><div><h4>Prof. [NAME]</h4><p>Educator, Author, Motivational Speaker and Guidance & Counselling Psychologist.</p></div><div><h4>Quick Links</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="books.html">Books</a></div><div><h4>Services</h4><a href="services.html">Motivational Speaking</a><a href="services.html">Guidance & Counselling</a><a href="services.html">Mentorship</a><a href="conferences.html">Conferences</a></div><div><h4>Contact</h4><p>📍 <span data-location>Nairobi, Kenya</span><br>📞 <a data-phone href="tel:+254700000000">+254 700 000 000</a><br>✉️ <a data-email href="mailto:prof.[name]@gmail.com">prof.[name]@gmail.com</a></p></div></div><div class="footer-bottom">© 2026 Prof. [NAME]. All Rights Reserved.</div></footer>
+<a class="whatsapp" id="waFloat" href="https://wa.me/254700000000?text=Hello%20Prof." target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script>
+var currentStars=5; var CURRENT_WA="254700000000";
+function filterTesti(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  document.querySelectorAll('.testi-card').forEach(el=>{el.style.display=(cat==='all'||el.dataset.cat===cat)?'flex':'none';});
+}
+function setStars(n){
+  currentStars=n;
+  document.querySelectorAll('#starsInput span').forEach((s,i)=>{s.classList.toggle('active',i<n);});
+}
+setStars(5);
+function sendReview(e){
+  e.preventDefault();
+  var n=document.getElementById('rName').value, s=document.getElementById('rService').value, m=document.getElementById('rMsg').value;
+  var text="Hello Prof. New Testimonial:%0A%0A• Name: "+encodeURIComponent(n)+"%0A• Service: "+encodeURIComponent(s)+"%0A• Rating: "+currentStars+" stars%0A• Message: "+encodeURIComponent(m);
+  window.open("https://wa.me/"+CURRENT_WA+"?text="+text,"_blank");
+}
+function openVideo(url){window.open(url,"_blank");}
+</script>
+<script type="module">
+import { db, collection, onSnapshot, doc, getDoc } from "./firebase.js";
+getDoc(doc(db,'settings','main')).then(s=>{ if(!s.exists()) return; const d=s.data();
+  if(d.phone){ CURRENT_WA=d.phone.replace(/[^0-9]/g,''); document.querySelectorAll('[data-phone]').forEach(e=>{e.textContent=d.phone; e.href='tel:'+d.phone.replace(/\s/g,'');}); document.getElementById('waFloat').href='https://wa.me/'+CURRENT_WA+'?text=Hello%20Prof.'; }
+  if(d.email){ document.querySelectorAll('[data-email]').forEach(e=>{e.textContent=d.email; e.href='mailto:'+d.email;}); }
+  if(d.location){ document.querySelectorAll('[data-location]').forEach(e=>{e.textContent=d.location;}); }
+});
+onSnapshot(collection(db,'testimonials'), snap=>{
+  if(snap.empty) return;
+  document.getElementById('dynamicTestiWrap').style.display='block';
+  document.getElementById('dynamicTesti').innerHTML = snap.docs.map(d=>{ const t=d.data();
+    const cat=(t.category||t.service||'speaking').toLowerCase();
+    const stars='★'.repeat(t.rating||5);
+    return `<div class="testi-card" data-cat="${cat}"><div class="stars">${stars}</div><p>"${t.message||t.text||''}"</p><div class="testi-person"><img src="${t.image||t.avatar||'person1.jpg'}"><div><b>${t.name||'Anonymous'}</b><small>${t.role||t.title||''}</small></div></div><span class="testi-tag">${(t.category||t.service||'TESTIMONIAL').toUpperCase()}</span></div>`;
+  }).join('');
+});
+</script>
+</body>
+</html>

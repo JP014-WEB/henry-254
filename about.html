@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Prof. [NAME] | Educator, Author & Counselling Psychologist</title>
+<meta name="description" content="Learn the story, qualifications and journey of Prof. [NAME].">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--navy:#0F2A4A;--gold:#C9A227;--gold2:#E8C84A;--cream:#F8F6F0;--grey:#5A6573;--line:#E8E0C8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:#1A1A1A;line-height:1.7}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.topbar{background:var(--navy);color:#fff;font-size:13px;padding:8px 5%}
+.topbar-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.topbar i{color:var(--gold);margin-right:6px}
+header{background:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 18px rgba(0,0,0,.08)}
+.nav{max-width:1200px;margin:auto;padding:14px 5%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:48px;height:48px;background:var(--navy);color:var(--gold);display:grid;place-items:center;border-radius:50%;font-size:22px;border:2px solid var(--gold)}
+.logo b{font-family:'Playfair Display',serif;font-size:22px;line-height:1;color:var(--navy);display:block}
+.logo small{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase}
+nav{display:flex;gap:26px;align-items:center}
+nav a{font-size:14px;font-weight:600;color:#333}
+nav a.active,nav a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:12px 22px;border-radius:30px;font-weight:700;font-size:14px}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--gold)}
+.btn-outline{border:2px solid var(--navy);color:var(--navy)}
+.menu-btn{display:none;font-size:22px;cursor:pointer;color:var(--navy)}
+.page-hero{background:linear-gradient(90deg,var(--navy) 0%,#1A3A5E 100%);color:#fff;padding:55px 5%;text-align:center}
+.page-hero small{color:var(--gold2);letter-spacing:3px;font-weight:800;font-size:12px;text-transform:uppercase}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:44px;margin:10px 0 8px}
+.page-hero p{color:#D6D6D6;max-width:650px;margin:auto}
+.breadcrumb{margin-top:14px;font-size:13px;color:#aaa}
+.breadcrumb a{color:#fff}
+.breadcrumb a:hover{color:var(--gold2)}
+.wrap{max-width:1200px;margin:auto;padding:55px 5%}
+.story{display:grid;grid-template-columns:1fr 1.1fr;gap:45px;align-items:start}
+.story-photos{position:relative}
+.story-photos .main{height:480px;object-fit:cover;width:100%;border-radius:18px;background:#ddd;box-shadow:0 15px 30px rgba(0,0,0,.15)}
+.story-photos .small{position:absolute;right:-10px;bottom:-25px;width:210px;height:150px;object-fit:cover;border:5px solid #fff;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.2);background:#ddd}
+.badge-exp{position:absolute;left:-10px;top:20px;background:var(--gold);color:#fff;padding:14px 18px;border-radius:12px;text-align:center;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.badge-exp b{font-size:28px;display:block;line-height:1;font-family:'Playfair Display',serif}
+.badge-exp span{font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.story h2{font-family:'Playfair Display',serif;font-size:34px;color:var(--navy);line-height:1.2}
+.story h2 span{color:var(--gold);font-style:italic}
+.story p{color:var(--grey);margin:14px 0}
+.quote-box{background:#fff;border-left:4px solid var(--gold);padding:18px 20px;border-radius:0 12px 12px 0;margin:20px 0;font-style:italic;color:#333}
+.quote-box b{display:block;margin-top:8px;font-style:normal;color:var(--navy)}
+.signature{font-family:'Playfair Display',serif;font-size:30px;font-style:italic;color:var(--navy)}
+.qual-section{background:#fff;border-radius:18px;padding:36px;margin-top:60px;box-shadow:0 10px 25px rgba(0,0,0,.06)}
+.qual-section h3{font-family:'Playfair Display',serif;font-size:28px;color:var(--navy);text-align:center}
+.qual-section p.sub{text-align:center;color:var(--grey);margin-bottom:28px}
+.qual-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.qual-card{display:flex;gap:16px;background:var(--cream);padding:20px;border-radius:14px;border:1px solid var(--line)}
+.qual-card i{width:52px;height:52px;min-width:52px;background:var(--navy);color:var(--gold);display:grid;place-items:center;border-radius:12px;font-size:22px}
+.qual-card h4{color:var(--navy);font-size:17px}
+.qual-card p{font-size:14px;color:var(--grey)}
+.qual-card span{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
+.timeline{margin-top:60px}
+.timeline h3{font-family:'Playfair Display',serif;font-size:28px;color:var(--navy);text-align:center;margin-bottom:30px}
+.timeline-list{max-width:800px;margin:auto;position:relative;padding-left:30px;border-left:3px solid var(--gold)}
+.timeline-item{position:relative;margin-bottom:28px;background:#fff;padding:20px;border-radius:14px;box-shadow:0 8px 18px rgba(0,0,0,.05)}
+.timeline-item:before{content:"";position:absolute;left:-38px;top:22px;width:14px;height:14px;background:var(--gold);border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px var(--gold)}
+.timeline-item b{color:var(--navy)}
+.timeline-item span{float:right;background:var(--cream);color:var(--gold);font-weight:700;font-size:12px;padding:4px 10px;border-radius:20px}
+.timeline-item p{color:var(--grey);font-size:14px;margin-top:6px}
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px;text-align:center}
+.value{background:var(--navy);color:#fff;padding:26px 18px;border-radius:16px}
+.value i{font-size:26px;color:var(--gold2)}
+.value h4{font-family:'Playfair Display',serif;margin:10px 0 6px}
+.value p{font-size:13px;color:#D6D6D6}
+.cta{background:var(--navy);color:#fff;text-align:center;padding:45px 5%;border-radius:18px;margin-top:55px}
+.cta h2{font-family:'Playfair Display',serif;font-size:32px}
+.cta p{color:#D6D6D6;margin:10px auto 20px;max-width:600px}
+footer{background:#0A1E35;color:#CFCFCF;margin-top:60px}
+.footer-inner{max-width:1200px;margin:auto;padding:45px 5% 20px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;font-family:'Playfair Display',serif;margin-bottom:14px}
+footer a{display:block;padding:5px 0;font-size:14px}
+footer a:hover{color:var(--gold2)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);text-align:center;padding:18px;font-size:13px}
+.whatsapp{position:fixed;right:18px;bottom:18px;width:58px;height:58px;background:#25D366;color:#fff;border-radius:50%;display:grid;place-items:center;font-size:28px;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:200}
+@media(max-width:900px){nav{display:none}.menu-btn{display:block}.story{grid-template-columns:1fr}.qual-grid{grid-template-columns:1fr}.values{grid-template-columns:repeat(2,1fr)}.footer-inner{grid-template-columns:1fr 1fr}.page-hero h1{font-size:32px}}
+@media(max-width:520px){.values,.footer-inner{grid-template-columns:1fr}.story-photos .small{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-inner"><span><i class="fa-solid fa-envelope"></i> <a data-email href="mailto:prof.[name]@gmail.com">prof.[name]@gmail.com</a> &nbsp;|&nbsp; <i class="fa-solid fa-phone"></i> <a data-phone href="tel:+254700000000">+254 700 000 000</a></span><span><a href="contact.html">Book A Session →</a></span></div></div>
+
+<header><div class="nav">
+<a href="index.html" class="logo"><div class="logo-icon"><i class="fa-solid fa-book-open"></i></div><div><b>Prof. [NAME]</b><small>Educator • Author • Speaker</small></div></a>
+<nav id="mainNav"><a href="index.html">Home</a><a href="about.html" class="active">About</a><a href="services.html">Services</a><a href="conferences.html">Conferences</a><a href="books.html">Books</a><a href="testimonials.html">Testimonials</a><a href="contact.html">Contact</a></nav>
+<a href="contact.html" class="btn btn-gold">Book Me</a>
+<div class="menu-btn" onclick="document.getElementById('mainNav').style.display=document.getElementById('mainNav').style.display==='flex'?'none':'flex';document.getElementById('mainNav').style.flexDirection='column';document.getElementById('mainNav').style.position='absolute';document.getElementById('mainNav').style.top='70px';document.getElementById('mainNav').style.right='5%';document.getElementById('mainNav').style.background='#fff';document.getElementById('mainNav').style.padding='18px';document.getElementById('mainNav').style.borderRadius='12px';document.getElementById('mainNav').style.boxShadow='0 10px 25px rgba(0,0,0,.15)'">☰</div>
+</div></header>
+
+<div class="page-hero"><small>About The Professor</small><h1>More Than A Teacher.<br>A Guide For Life.</h1><p>My work is simple: to help people discover who they are, grow in character, and lead with purpose.</p><div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; About</div></div>
+
+<div class="wrap">
+  <div class="story">
+    <div class="story-photos">
+      <img class="main" src="professor-about-main.jpg" alt="Prof [NAME]">
+      <div class="badge-exp"><b>20+</b><span>Years of Impact</span></div>
+      <img class="small" src="professor-teaching.jpg" alt="Teaching">
+    </div>
+    <div>
+      <small style="color:var(--gold);font-weight:800;letter-spacing:2px">MY STORY</small>
+      <h2>From A Classroom Teacher To A <span>National Voice</span> In Education</h2>
+      <p>Prof. [FULL NAME] began his journey as a classroom teacher in [TOWN / COUNTY]. What started as teaching lessons became a calling — to guide young people not just in academics, but in life, discipline, faith and character.</p>
+      <p>Over the years, he has served as a teacher, lecturer, researcher, author and counselling psychologist. He has spoken in over 150 schools, churches and conferences, and counselled thousands of students, parents and professionals.</p>
+      <div class="quote-box">"Education is not just about passing exams. It is about building a person who can stand, lead and serve."<b>— Prof. [NAME]</b></div>
+      <p>Today, he continues to write, teach and mentor — with one mission: <b>to raise a generation that is disciplined, focused and purpose-driven.</b></p>
+      <div class="signature">Prof. [NAME]</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"><a href="books.html" class="btn btn-gold">Explore My Books →</a><a href="professor-cv.pdf" class="btn btn-outline">Download Full CV (PDF)</a></div>
+    </div>
+  </div>
+
+  <div class="qual-section">
+    <h3>Qualifications & Credentials</h3>
+    <p class="sub">Academic excellence backed by real experience in classrooms and counselling rooms.</p>
+    <div class="qual-grid">
+      <div class="qual-card"><i class="fa-solid fa-graduation-cap"></i><div><span>PhD • [YEAR]</span><h4>PhD in Education / Counselling Psychology</h4><p>[University Name] — Research in guidance, discipline and learner behaviour.</p></div></div>
+      <div class="qual-card"><i class="fa-solid fa-book"></i><div><span>Masters • [YEAR]</span><h4>Master of Education / Psychology</h4><p>[University Name] — Specialisation in guidance & counselling.</p></div></div>
+      <div class="qual-card"><i class="fa-solid fa-award"></i><div><span>Degree • [YEAR]</span><h4>Bachelor of Education (Arts / Science)</h4><p>[University Name] — Teaching, leadership and mentorship foundation.</p></div></div>
+      <div class="qual-card"><i class="fa-solid fa-certificate"></i><div><span>Certification</span><h4>Certified Counselling Psychologist</h4><p>Licensed to practice guidance & counselling for individuals, families and schools.</p></div></div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <h3>My Journey</h3>
+    <div class="timeline-list">
+      <div class="timeline-item"><span>2004</span><b>Started As A Teacher</b><p>Began teaching in [School / Town]. Discovered passion for mentorship and guidance.</p></div>
+      <div class="timeline-item"><span>2010</span><b>Became Lecturer & Trainer</b><p>Started training teachers and speaking at education seminars across Kenya.</p></div>
+      <div class="timeline-item"><span>2015</span><b>Published First Book</b><p>Released first book on discipline and student success. It opened doors to national conferences.</p></div>
+      <div class="timeline-item"><span>2019</span><b>PhD & Counselling Practice</b><p>Completed PhD and opened counselling practice for students, parents and professionals.</p></div>
+      <div class="timeline-item"><span>Today</span><b>Author, Speaker & Mentor</b><p>Now author of 5+ books, speaker at 150+ events, and mentor to thousands.</p></div>
+    </div>
+  </div>
+
+  <div class="values">
+    <div class="value"><i class="fa-solid fa-lightbulb"></i><h4>Wisdom</h4><p>Practical teaching that people can apply immediately.</p></div>
+    <div class="value"><i class="fa-solid fa-heart"></i><h4>Compassion</h4><p>Every person is listened to without judgement.</p></div>
+    <div class="value"><i class="fa-solid fa-compass"></i><h4>Purpose</h4><p>Helping people find direction, not just motivation.</p></div>
+    <div class="value"><i class="fa-solid fa-shield-halved"></i><h4>Integrity</h4><p>Character first — in teaching, counselling and leadership.</p></div>
+  </div>
+
+  <div class="cta"><h2>Work With Prof. [NAME]</h2><p>Book a speaking engagement, a counselling session, or buy a book that will guide you.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="services.html" class="btn btn-gold">View Services →</a><a href="contact.html" class="btn" style="background:#fff;color:var(--navy)">Contact Me</a></div></div>
+</div>
+
+<footer><div class="footer-inner"><div><h4>Prof. [NAME]</h4><p>Educator, Author, Motivational Speaker and Guidance & Counselling Psychologist.</p></div><div><h4>Quick Links</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="books.html">Books</a></div><div><h4>Services</h4><a href="services.html">Motivational Speaking</a><a href="services.html">Guidance & Counselling</a><a href="services.html">Mentorship</a><a href="conferences.html">Conferences</a></div><div><h4>Contact</h4><p>📍 <span data-location>Nairobi, Kenya</span><br>📞 <a data-phone href="tel:+254700000000">+254 700 000 000</a><br>✉️ <a data-email href="mailto:prof.[name]@gmail.com">prof.[name]@gmail.com</a></p></div></div><div class="footer-bottom">© 2026 Prof. [NAME]. All Rights Reserved.</div></footer>
+<a class="whatsapp" id="waFloat" href="https://wa.me/254700000000?text=Hello%20Prof." target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script type="module">
+import { db, doc, getDoc } from "./firebase.js";
+getDoc(doc(db,'settings','main')).then(s=>{ if(!s.exists()) return; const d=s.data();
+  if(d.phone){ document.querySelectorAll('[data-phone]').forEach(e=>{ e.textContent=d.phone; e.href='tel:'+d.phone.replace(/\s/g,''); }); document.getElementById('waFloat').href='https://wa.me/'+d.phone.replace(/[^0-9]/g,'')+'?text=Hello%20Prof.'; }
+  if(d.email){ document.querySelectorAll('[data-email]').forEach(e=>{ e.textContent=d.email; e.href='mailto:'+d.email; }); }
+  if(d.location){ document.querySelectorAll('[data-location]').forEach(e=>{ e.textContent=d.location; }); }
+});
+</script>
+</body>
+</html>
